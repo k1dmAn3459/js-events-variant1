@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практична робота 6 - Форма та Пошук</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="card form-section">
+      <h2>Контактна форма</h2>
+      
+      <div class="progress-container" aria-hidden="true">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <p class="progress-text" aria-live="polite">Заповнено: <span id="progressText">0</span>%</p>
+
+      <form id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="name">Ім'я</label>
+          <div class="input-wrapper">
+            <input type="text" id="name" name="name" aria-describedby="nameError" placeholder="Введіть ім'я">
+            <span class="status-icon" aria-hidden="true"></span>
+          </div>
+          <div id="nameError" class="error-text" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <div class="input-wrapper">
+            <input type="email" id="email" name="email" aria-describedby="emailError" placeholder="example@mail.com">
+            <span class="status-icon" aria-hidden="true"></span>
+          </div>
+          <div id="emailError" class="error-text" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Телефон</label>
+          <div class="input-wrapper">
+            <input type="tel" id="phone" name="phone" aria-describedby="phoneError" placeholder="+380XXXXXXXXX">
+            <span class="status-icon" aria-hidden="true"></span>
+          </div>
+          <div id="phoneError" class="error-text" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Повідомлення (20-500 символів)</label>
+          <div class="input-wrapper">
+            <textarea id="message" name="message" rows="4" aria-describedby="messageError" placeholder="Ваше повідомлення..."></textarea>
+            <span class="status-icon" aria-hidden="true"></span>
+          </div>
+          <div id="messageError" class="error-text" aria-live="polite"></div>
+        </div>
+
+        <button type="submit" id="submitBtn" disabled>Відправити</button>
+      </form>
+    </section>
+
+    <section class="card search-section">
+      <h2>Пошук студентів</h2>
+      <div class="form-group">
+        <label for="searchInput">Пошук за ім'ям</label>
+        <input type="text" id="searchInput" placeholder="Почніть вводити ім'я..." aria-controls="searchResults">
+      </div>
+      <ul id="searchResults" class="search-results" aria-live="polite">
+        <li class="empty-state">Введіть запит для пошуку</li>
+      </ul>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
